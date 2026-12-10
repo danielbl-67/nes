@@ -2,7 +2,7 @@
 ### No estás solo. Nunca lo has estado.
 
 <p align="center">
-  <img src="./LogoP1.webp" alt="Logo de Nes" width="250">
+  <img src="./LogoP1.jpeg" alt="Logo de Nes" width="250">
 </p>
 
 <p align="center">
