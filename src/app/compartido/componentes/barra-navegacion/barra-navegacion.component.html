@@ -1,0 +1,77 @@
+<header class="cabecera" [class.cabecera--desplazada]="desplazada()">
+  <div class="contenedor cabecera__contenido">
+    <a
+      routerLink="/"
+      fragment="inicio"
+      class="cabecera__marca"
+      aria-label="NES - Volver al inicio"
+      (click)="cerrarMenu()">
+      <img
+        src="/images/LogoP1.webp"
+        alt="Logotipo oficial de NES"
+        class="logo-nes cabecera__logo"
+        width="44"
+        height="44" />
+      <span class="cabecera__nombre">NES</span>
+    </a>
+
+    <nav class="nav-escritorio" aria-label="Navegación principal">
+      <ul class="nav-escritorio__lista">
+        @for (item of enlaces; track item.fragmento) {
+          <li>
+            <a
+              routerLink="/"
+              [fragment]="item.fragmento"
+              class="nav-escritorio__enlace"
+              [class.activo]="seccionActiva() === item.fragmento"
+              (click)="seleccionarSeccion(item.fragmento)">
+              {{ item.etiqueta }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <button type="button" class="btn-primario btn-cta-nav" (click)="irANecesitoHablar()">
+        Necesito hablar
+      </button>
+
+      <button
+        type="button"
+        class="btn-menu-movil"
+        [attr.aria-expanded]="menuAbierto()"
+        aria-controls="menu-movil-nes"
+        aria-label="Abrir o cerrar menú de navegación"
+        (click)="alternarMenu()">
+        <span class="linea" [class.abierta]="menuAbierto()"></span>
+        <span class="linea" [class.abierta]="menuAbierto()"></span>
+        <span class="linea" [class.abierta]="menuAbierto()"></span>
+      </button>
+    </div>
+  </div>
+
+  @if (menuAbierto()) {
+    <nav id="menu-movil-nes" class="nav-movil" aria-label="Menú móvil">
+      <ul class="nav-movil__lista">
+        @for (item of enlaces; track item.fragmento) {
+          <li>
+            <a
+              routerLink="/"
+              [fragment]="item.fragmento"
+              class="nav-movil__enlace"
+              [class.activo]="seccionActiva() === item.fragmento"
+              (click)="seleccionarSeccion(item.fragmento)">
+              {{ item.etiqueta }}
+            </a>
+          </li>
+        }
+        <li class="nav-movil__cta">
+          <button type="button" class="btn-primario w-full" (click)="irANecesitoHablar()">
+            Necesito hablar
+          </button>
+        </li>
+      </ul>
+    </nav>
+  }
+</header>

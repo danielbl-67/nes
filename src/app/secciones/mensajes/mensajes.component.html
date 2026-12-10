@@ -1,0 +1,38 @@
+<section id="mensajes" class="seccion seccion-oscura" aria-labelledby="titulo-mensajes">
+  <div class="contenedor">
+    <span class="etiqueta-seccion">Palabras que acompañan</span>
+    <h2 id="titulo-mensajes" class="titulo-seccion">Mensajes que importan</h2>
+    <p class="subtitulo-seccion">
+      Pequeños recordatorios escritos desde el respeto y la empatía. Pulsa sobre cualquier tarjeta para ampliar su reflexión.
+    </p>
+
+    <div class="mensajes-grid">
+      @for (item of mensajesServicio.mensajes(); track item.id) {
+        <article class="tarjeta-nes mensaje-card">
+          <blockquote class="mensaje-card__cita">
+            «{{ item.fraseCorta }}»
+          </blockquote>
+
+          @if (mensajesServicio.mensajeSeleccionado()?.id === item.id) {
+            <p class="mensaje-card__detalle">
+              {{ item.reflexionExtendida }}
+            </p>
+            <button
+              type="button"
+              class="btn-secundario btn-ampliar"
+              (click)="mensajesServicio.seleccionarMensaje(null)">
+              Contraer reflexión
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="btn-secundario btn-ampliar"
+              (click)="mensajesServicio.seleccionarMensaje(item)">
+              Ampliar mensaje
+            </button>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>

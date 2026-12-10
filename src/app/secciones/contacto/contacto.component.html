@@ -1,0 +1,118 @@
+<section id="contacto" class="seccion seccion-contacto" aria-labelledby="titulo-contacto">
+  <div class="contenedor contacto-layout">
+    <div class="contacto-intro">
+      <span class="etiqueta-seccion">Contacto directo</span>
+      <h2 id="titulo-contacto" class="titulo-seccion">Estamos aquí para escucharte</h2>
+      <p class="contacto-subtitulo">
+        No necesitas encontrar las palabras perfectas. Puedes empezar por contarnos lo que quieras.
+      </p>
+
+      <div class="tarjeta-nes privacidad-nota">
+        <h3>Tu privacidad y seguridad</h3>
+        <ul>
+          <li>No almacenamos datos sensibles de salud en tu navegador.</li>
+          <li>No necesitas indicar tu nombre real si prefieres mantener el anonimato.</li>
+          <li>Tus datos se utilizan exclusivamente para responder a tu consulta conforme al RGPD.</li>
+        </ul>
+      </div>
+    </div>
+
+    <form [formGroup]="formulario" (ngSubmit)="enviar()" class="tarjeta-nes formulario-nes" novalidate>
+      <div class="campo">
+        <label for="nombre">Nombre o alias <span class="opcional">(opcional)</span></label>
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre"
+          placeholder="Cómo te gustaría que nos dirijamos a ti"
+          autocomplete="name" />
+      </div>
+
+      <div class="campo">
+        <label for="correo">Correo electrónico <span class="obligatorio">*</span></label>
+        <input
+          id="correo"
+          type="email"
+          formControlName="correo"
+          placeholder="tu@correo.com"
+          autocomplete="email"
+          [attr.aria-invalid]="campoInvalido('correo')" />
+        @if (campoInvalido('correo')) {
+          <span class="error-texto" role="alert">
+            Por favor, introduce una dirección de correo electrónico válida.
+          </span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="motivo">Motivo del contacto <span class="obligatorio">*</span></label>
+        <select id="motivo" formControlName="motivo">
+          <option value="necesito-hablar">Necesito hablar</option>
+          <option value="quiero-colaborar">Quiero colaborar</option>
+          <option value="informacion-general">Información general</option>
+          <option value="otras-consultas">Otras consultas</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="mensaje">Mensaje <span class="obligatorio">*</span></label>
+        <textarea
+          id="mensaje"
+          rows="5"
+          formControlName="mensaje"
+          placeholder="Escribe aquí lo que quieras compartir..."
+          [attr.aria-invalid]="campoInvalido('mensaje')"></textarea>
+        @if (campoInvalido('mensaje')) {
+          <span class="error-texto" role="alert">
+            Por favor, escribe un mensaje de al menos 10 caracteres.
+          </span>
+        }
+      </div>
+
+      <div class="campo-checkbox">
+        <input
+          id="privacidad"
+          type="checkbox"
+          formControlName="privacidadAceptada"
+          [attr.aria-invalid]="campoInvalido('privacidadAceptada')" />
+        <label for="privacidad">
+          He leído y acepto la <a routerLink="/privacidad" class="enlace-legal">Política de Privacidad</a>. <span class="obligatorio">*</span>
+        </label>
+      </div>
+      @if (campoInvalido('privacidadAceptada')) {
+        <span class="error-texto" role="alert">
+          Debes aceptar la política de privacidad para poder enviar el formulario.
+        </span>
+      }
+
+      <!-- Campo honeypot invisible frente a envíos automatizados -->
+      <div class="campo-oculto" aria-hidden="true">
+        <label for="sitioWebSecundario">No rellenar</label>
+        <input
+          id="sitioWebSecundario"
+          type="text"
+          formControlName="trampaSpam"
+          tabindex="-1"
+          autocomplete="off" />
+      </div>
+
+      <button type="submit" class="btn-primario btn-enviar" [disabled]="enviando()">
+        @if (enviando()) {
+          Procesando solicitud...
+        } @else {
+          Enviar mensaje
+        }
+      </button>
+
+      @if (mensajeResultado()) {
+        <div
+          class="alerta-resultado"
+          [class.alerta-error]="esError()"
+          role="status"
+          aria-live="polite">
+          {{ mensajeResultado() }}
+        </div>
+      }
+    </form>
+  </div>
+</section>

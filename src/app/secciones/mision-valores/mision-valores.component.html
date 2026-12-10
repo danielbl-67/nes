@@ -1,0 +1,31 @@
+<section id="mision-valores" class="seccion seccion-oscura" aria-labelledby="titulo-valores">
+  <div class="contenedor">
+    <span class="etiqueta-seccion">Identidad y principios</span>
+    <h2 id="titulo-valores" class="titulo-seccion">Nuestra misión y valores</h2>
+    <p class="subtitulo-seccion">
+      Cada paso que damos en NES se sostiene sobre seis compromisos fundamentales con las personas y nuestra comunidad.
+    </p>
+
+    <div class="valores-grid">
+      @for (valor of valores; track valor.titulo) {
+        <div class="valor-item">
+          <div class="valor-item__marca" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <div>
+            <h3>{{ valor.titulo }}</h3>
+            <p>{{ valor.descripcion }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

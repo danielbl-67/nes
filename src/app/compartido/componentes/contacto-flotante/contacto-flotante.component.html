@@ -1,0 +1,55 @@
+<div class="flotante-contenedor" aria-label="Acceso rápido de apoyo y contacto">
+  @if (panelAbierto()) {
+    <div class="flotante-panel" role="dialog" aria-label="Opciones rápidas de contacto NES">
+      <div class="flotante-panel__cabecera">
+        <strong>¿Necesitas hablar?</strong>
+        <button
+          type="button"
+          class="btn-cerrar"
+          aria-label="Cerrar panel"
+          (click)="panelAbierto.set(false)">
+          ✕
+        </button>
+      </div>
+      <p class="flotante-panel__texto">
+        No estás solo. Estamos aquí para escucharte sin juzgar.
+      </p>
+      <div class="flotante-panel__acciones">
+        <button type="button" class="btn-primario btn-sm" (click)="irAContacto('necesito-hablar')">
+          Escribir a NES ahora
+        </button>
+        <button type="button" class="btn-secundario btn-sm" (click)="irARecursos()">
+          Ver recursos de ayuda
+        </button>
+        @if (contactoServicio.configuracionExterna.numeroWhatsappOficial) {
+          <a
+            [href]="'https://wa.me/' + contactoServicio.configuracionExterna.numeroWhatsappOficial"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secundario btn-sm">
+            Contactar por WhatsApp
+          </a>
+        }
+      </div>
+    </div>
+  }
+
+  <button
+    type="button"
+    class="btn-flotante"
+    [attr.aria-expanded]="panelAbierto()"
+    aria-label="Abrir acceso rápido de contacto y apoyo"
+    (click)="panelAbierto.update(v => !v)">
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+    <span class="btn-flotante__texto">Te escuchamos</span>
+  </button>
+</div>

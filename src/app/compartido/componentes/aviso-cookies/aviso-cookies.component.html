@@ -1,0 +1,24 @@
+@if (cookiesServicio.estado() === 'pendiente') {
+  <aside class="banner-cookies" role="region" aria-label="Configuración y consentimiento de cookies">
+    <div class="contenedor banner-cookies__contenido">
+      <p class="banner-cookies__texto">
+        En <strong>NES</strong> respetamos tu privacidad. Utilizamos únicamente cookies técnicas esenciales para el funcionamiento seguro de la plataforma. Puedes consultar los detalles en nuestra
+        <a routerLink="/cookies" class="enlace-subrayado">Política de Cookies</a>.
+      </p>
+      <div class="banner-cookies__botones">
+        <button
+          type="button"
+          class="btn-secundario btn-cookie"
+          (click)="cookiesServicio.aceptarSoloNecesarias()">
+          Solo esenciales
+        </button>
+        <button
+          type="button"
+          class="btn-primario btn-cookie"
+          (click)="cookiesServicio.aceptarTodas()">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </aside>
+}

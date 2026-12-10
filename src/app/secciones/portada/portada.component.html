@@ -1,0 +1,33 @@
+<section id="inicio" class="portada" aria-labelledby="titulo-principal-nes">
+  <div class="portada__fondo-radial" aria-hidden="true"></div>
+  <div class="contenedor portada__contenido">
+    <div class="portada__logo-envoltorio">
+      <img
+        src="/images/LogoP1.webp"
+        alt="Emblema oficial de NES"
+        class="logo-nes portada__logo"
+        width="112"
+        height="112" />
+    </div>
+
+    <p class="portada__frase-secundaria">Un proyecto creado por y para las personas</p>
+
+    <h1 id="titulo-principal-nes" class="portada__titulo">
+      NO ESTÁS SOLO.<br />
+      <span>NUNCA LO HAS ESTADO.</span>
+    </h1>
+
+    <p class="portada__descripcion">
+      A veces, lo único que necesitamos es que alguien nos escuche. En NES queremos crear un espacio donde puedas ser tú mismo, expresarte sin miedo y encontrar personas dispuestas a acompañarte.
+    </p>
+
+    <div class="portada__acciones">
+      <a routerLink="/" fragment="sobre-nosotros" class="btn-secundario">
+        Conoce NES
+      </a>
+      <button type="button" class="btn-primario" (click)="irANecesitoHablar()">
+        Necesito hablar
+      </button>
+    </div>
+  </div>
+</section>

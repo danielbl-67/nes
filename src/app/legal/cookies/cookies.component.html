@@ -1,0 +1,29 @@
+<section class="seccion pagina-legal">
+  <div class="contenedor legal-contenedor">
+    <a routerLink="/" class="btn-secundario btn-volver">← Volver al inicio</a>
+    <h1>Política de Cookies</h1>
+    <p class="fecha-act">Información sobre el uso de almacenamiento local y cookies.</p>
+
+    <div class="tarjeta-nes bloque-legal">
+      <h2>1. ¿Qué son las cookies?</h2>
+      <p>
+        Las cookies y tecnologías similares de almacenamiento en navegador permiten recordar preferencias técnicas básicas durante la navegación.
+      </p>
+
+      <h2>2. Cookies utilizadas en NES</h2>
+      <p>
+        Actualmente, la plataforma NES no utiliza cookies publicitarias ni de seguimiento comercial de terceros. Únicamente emplea almacenamiento de sesión estrictamente necesario para recordar tu elección en el aviso de privacidad.
+      </p>
+
+      <h2>3. Gestión del consentimiento</h2>
+      <p>
+        Puedes modificar o revocar tu preferencia en cualquier momento pulsando el siguiente botón:
+      </p>
+      <div>
+        <button type="button" class="btn-primario" (click)="cookiesServicio.reabrirPreferencias()">
+          Cambiar configuración de cookies
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
