@@ -1,0 +1,39 @@
+.legal-contenedor {
+  max-width: 860px;
+}
+
+.btn-volver {
+  margin-bottom: 1.5rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.85rem;
+}
+
+.fecha-act {
+  color: var(--texto-tenue);
+  font-size: 0.88rem;
+  margin: 0.5rem 0 2rem;
+}
+
+.bloque-legal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.bloque-legal h2 {
+  font-size: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.bloque-legal p,
+.bloque-legal li {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+}
+
+.bloque-legal ul {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}

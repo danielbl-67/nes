@@ -12,7 +12,7 @@ import { ContactoServicio } from '../../nucleo/servicios/contacto.servicio';
       <div class="contenedor portada__contenido">
         <div class="portada__logo-envoltorio">
           <img
-            src="/images/LogoP1.webp"
+            src="/images/logoNESB.webp"
             alt="Emblema oficial de NES"
             class="logo-nes portada__logo"
             width="112"

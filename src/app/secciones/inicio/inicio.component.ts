@@ -23,16 +23,6 @@ import { ContactoComponent } from '../contacto/contacto.component';
     ColaboracionesComponent,
     ContactoComponent
   ],
-  template: `
-    <app-portada />
-    <app-sobre-nosotros />
-    <app-mision-valores />
-    <app-nuestro-apoyo />
-    <app-mensajes />
-    <app-encuentros />
-    <app-ropa-nes />
-    <app-colaboraciones />
-    <app-contacto />
-  `
+  templateUrl: './inicio.component.html'
 })
 export class InicioComponent {}

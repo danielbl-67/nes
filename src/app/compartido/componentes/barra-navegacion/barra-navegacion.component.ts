@@ -15,7 +15,7 @@ interface EnlaceNavegacion {
     <header class="cabecera" [class.cabecera--desplazada]="desplazada()">
       <div class="contenedor cabecera__contenido">
         <a routerLink="/" fragment="inicio" class="cabecera__marca" aria-label="NES - Volver al inicio" (click)="cerrarMenu()">
-          <img src="/images/LogoP1.webp" alt="Logotipo oficial de NES" class="logo-nes cabecera__logo" width="44" height="44" />
+          <img src="/images/logoNESB.webp" alt="Logotipo oficial de NES" class="logo-nes cabecera__logo" width="44" height="44" />
           <span class="cabecera__nombre">NES</span>
         </a>
 

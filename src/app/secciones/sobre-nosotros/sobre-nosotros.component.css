@@ -1,0 +1,34 @@
+.pilares-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .pilares-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pilar-card__icono {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background-color: rgba(38, 63, 104, 0.45);
+  border: 1px solid var(--borde-sutil);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  color: var(--color-blanco-humo);
+}
+
+.pilar-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.pilar-card p {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+}

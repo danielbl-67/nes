@@ -11,7 +11,7 @@ import { CookiesServicio } from '../../../nucleo/servicios/cookies.servicio';
       <div class="contenedor pie__grid">
         <div class="pie__marca">
           <div class="pie__logo-fila">
-            <img src="/images/LogoP1.webp" alt="Logo NES" class="logo-nes" width="48" height="48" />
+            <img src="/images/logoNESB.webp" alt="Logo NES" class="logo-nes" width="48" height="48" />
             <span class="pie__titulo">NES</span>
           </div>
           <p class="pie__eslogan">No estás solo. Nunca lo has estado.</p>

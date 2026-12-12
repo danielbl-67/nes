@@ -1,0 +1,71 @@
+.estado-vacio {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.estado-vacio h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.estado-vacio p {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+}
+
+.estado-vacio__icono {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1.25rem;
+  border-radius: 14px;
+  background-color: rgba(38, 63, 104, 0.45);
+  border: 1px solid var(--borde-sutil);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.encuentros-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .encuentros-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.evento-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.evento-card__fecha {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  margin-bottom: 0.5rem;
+}
+
+.evento-card__desc {
+  margin: 0.75rem 0;
+  color: var(--texto-secundario);
+}
+
+.evento-card__meta {
+  font-size: 0.9rem;
+}
+
+.detalle-evento {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}

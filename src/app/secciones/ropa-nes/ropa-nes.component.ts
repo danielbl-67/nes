@@ -30,7 +30,7 @@ import { ContactoServicio } from '../../nucleo/servicios/contacto.servicio';
               <span>PRÓXIMAMENTE</span>
             </div>
             <div class="prenda-preview__cuerpo">
-              <img src="/images/LogoP1.webp" alt="Sello NES Clothing" class="logo-nes prenda-logo" width="64" height="64" />
+              <img src="/images/logoNESB.webp" alt="Sello NES Clothing" class="logo-nes prenda-logo" width="64" height="64" />
               <p class="prenda-frase">NO ESTÁS SOLO.</p>
               <span class="prenda-sub">Sudaderas · Camisetas · Prendas exclusivas</span>
             </div>
